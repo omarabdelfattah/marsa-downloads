@@ -1,0 +1,9 @@
+Origin: Marsa Player
+Label: Marsa Player
+Suite: stable
+Codename: stable
+Date: Sun, 27 Dec 2026 04:41:29 UTC
+Architectures: amd64
+Components: main
+SHA256:
+ c9d05f4bcdab50b123b1d7fdda82fb7d1ef34876af10366b40c25880ea75e576 1099 main/binary-amd64/Packages
