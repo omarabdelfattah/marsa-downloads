@@ -1,0 +1,26 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Marsa Player
+Label: Marsa Player
+Suite: stable
+Codename: stable
+Date: Sun, 27 Dec 2026 04:41:29 UTC
+Architectures: amd64
+Components: main
+SHA256:
+ c9d05f4bcdab50b123b1d7fdda82fb7d1ef34876af10366b40c25880ea75e576 1099 main/binary-amd64/Packages
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCAAdFiEE/KMpI7IzKMrD+oE8m1RH0o1c5D4FAmswlvoACgkQm1RH0o1c
+5D5m9wv/b1RcfaqiD96IRiExlMwIW+S7wk5KeSUwQAme4h9wBtp0yfYSdlljllz5
+vKAlV3JDbcQhcM41ATSv5XIcT3Xp0OSlq1x56MBVUHFFNz5dbcpyEQeHe0EF9BHN
+NZONkY71uz1h198q7OfOrWHoqBMjmDJKIcFt7DMDJDfi2hpcYiRAeGksEjb6SEBv
+/Ao5kN5ZsDm4xkXv1hqelwnA1MiEWMwtBN2x+baQkmwdyA3PEYc8J1VcKvfl6fFv
+KAp0JbgVYXSsWZfJ/1lPc2C990I9PqEjlQ4FznLuQRkIB8PG0/ufZR3d6OXE+0ti
+GOVdjVL0L0kTq1VrxqmyVFmnsw241xO8pNMSi6XLRy0mwK3IX5PARWmVvytLsayw
+4JNItmeTXSUu7pbpoNiQv66sJV+HqSuYPB05+1iSiOHJwY+AAymTHM/VlcJcnK/I
+B9pFoPl/gtVpZ6I0MjUfu36PSEmhUFMTULAFzjmCTs5DsIq1mVjmnaEQscuTO6I4
+gFGkdW6H
+=lEUT
+-----END PGP SIGNATURE-----
