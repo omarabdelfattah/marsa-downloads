@@ -1,0 +1,33 @@
+# Marsa's own builds push the branch "incoming". Its files become a draft of a
+# release, and the Ubuntu package goes to the update page.
+name: Take a new version
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+jobs:
+  take:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh auth setup-git
+          git clone -q --depth 1 -b incoming "https://github.com/$GITHUB_REPOSITORY.git" new
+          git clone -q --depth 1 -b main "https://github.com/$GITHUB_REPOSITORY.git" page
+          v=v$(jq -r .version new/incoming/files.json)
+          state=$(gh release view "$v" -R "$GITHUB_REPOSITORY" --json isDraft -q .isDraft 2> /dev/null || true)
+          if [ "$state" = false ]; then echo "::error::$v is public already"; exit 1; fi
+          if [ "$state" = true ]; then gh release delete "$v" -R "$GITHUB_REPOSITORY" --yes; fi
+          gh release create "$v" -R "$GITHUB_REPOSITORY" --draft --target main --title "Marsa ${v#v}" --notes "How to install it: https://github.com/$GITHUB_REPOSITORY#readme" new/incoming/*
+          cd page
+          mkdir -p ubuntu/pool
+          cp ../new/incoming/*.deb ubuntu/pool/
+          git config user.name "Marsa builds"
+          git config user.email "builds@marsa.invalid"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Package of $v"
+          git push -q origin main
+          git push -q origin --delete incoming
