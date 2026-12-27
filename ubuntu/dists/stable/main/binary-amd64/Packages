@@ -1,0 +1,18 @@
+Package: marsa-player
+Version: 1.1.0+2
+Architecture: amd64
+Maintainer: Marsa Player <noreply@marsa.invalid>
+Installed-Size: 56937
+Depends: libatk1.0-0t64 (>= 2.7.91), libc6 (>= 2.38), libcairo-gobject2 (>= 1.10.0), libcairo2 (>= 1.14.0), libcurl4t64 (>= 7.16.2), libepoxy0 (>= 1.0), libfontconfig1 (>= 2.12.6), libgcc-s1 (>= 3.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.79.0), libgtk-3-0t64 (>= 3.21.4), libharfbuzz0b (>= 0.6.0), libmpv2 (>= 0.29), libpango-1.0-0 (>= 1.29.4), libpangocairo-1.0-0 (>= 1.14.0), libsecret-1-0 (>= 0.7), libstdc++6 (>= 11), zlib1g (>= 1:1.1.4), libegl1, libgles2
+Recommends: gnome-keyring | kwalletmanager, xdg-utils
+Suggests: vlc
+Section: video
+Priority: optional
+Description: IPTV player for your own accounts and playlists
+ Marsa plays live channels, films and series from an IPTV account or an M3U
+ playlist that you already have. It brings no channels of its own.
+ .
+ Passwords are kept in GNOME Keyring or KWallet.
+Filename: pool/marsa-player_1.1.0_amd64.deb
+Size: 15264008
+SHA256: 82dfc4db7a19cb413da39d0a8b550c56d4e86a6f0070cdde97d8543c137900c2
