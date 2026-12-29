@@ -1,0 +1,29 @@
+# Makes the list of titles that Marsa uses to find ratings, once a week. It is
+# kept as a prerelease named "ratings", so it never counts as the newest Marsa.
+name: Titles for the ratings
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ratings
+jobs:
+  titles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh auth setup-git
+          git clone -q --depth 1 -b main "https://github.com/$GITHUB_REPOSITORY.git" page
+          node page/ratings.mjs titles.gz
+          gzip -t titles.gz
+          lines=$(zcat titles.gz | wc -l)
+          echo "$lines lines, $(stat -c %s titles.gz) bytes"
+          # An unfinished answer must never replace a good list.
+          if [ "$lines" -lt 250000 ]; then echo "::error::Too few titles"; exit 1; fi
+          gh release view ratings -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+            gh release create ratings -R "$GITHUB_REPOSITORY" --prerelease --latest=false --target main --title "Titles for the ratings" --notes "Marsa reads this file by itself. There is nothing here to install."
+          gh release upload ratings titles.gz -R "$GITHUB_REPOSITORY" --clobber
